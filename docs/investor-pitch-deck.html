@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PablitoOS SmartBay — Investor Pitch Deck</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background-color: #050811;
+      background-image:
+        radial-gradient(ellipse 75% 55% at 15% -10%, rgba(56, 189, 248, 0.24), transparent 60%),
+        radial-gradient(ellipse 65% 50% at 88% 8%, rgba(99, 102, 241, 0.22), transparent 58%),
+        radial-gradient(ellipse 70% 60% at 50% 105%, rgba(14, 165, 233, 0.16), transparent 60%);
+      background-attachment: fixed;
+      color: #f8fafc;
+    }
+    .glass-panel {
+      background: linear-gradient(135deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.07) 100%);
+      backdrop-filter: blur(36px) saturate(190%);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 24px 48px -12px rgba(0,0,0,0.7), inset 0 1px 1px rgba(255,255,255,0.28);
+    }
+    .glass-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .liquid-btn {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 8px 24px -4px rgba(14,165,233,0.45), inset 0 1px 1px rgba(255,255,255,0.45);
+      color: #fff;
+    }
+  </style>
+</head>
+<body class="antialiased p-4 sm:p-8 min-h-screen flex flex-col justify-center">
+  <div class="max-w-5xl w-full mx-auto space-y-4">
+    <div class="glass-panel rounded-2xl px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-sky-400/20 text-sky-300 text-xs font-bold">INVESTOR PITCH DECK</span>
+        <span id="slide-counter" class="text-xs font-semibold text-slate-400">Slide 1 / 10</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="toggleNotes()" id="notes-btn" class="glass-card px-3 py-1.5 rounded-full text-xs font-semibold text-slate-200">🎙️ Speaker Notes</button>
+        <button onclick="prevSlide()" class="glass-card px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-200">← Prev</button>
+        <button onclick="nextSlide()" class="liquid-btn px-4 py-1.5 rounded-full text-xs font-semibold">Next →</button>
+      </div>
+    </div>
+
+    <div class="glass-panel rounded-3xl p-8 sm:p-12 min-h-[500px] flex flex-col justify-between">
+      <!-- 1 -->
+      <div class="slide space-y-6 my-auto" data-notes="350,000 car workshops across Europe run €100B+ of repairs, yet mechanics still waste 35 minutes a day hunting M8 bolts and missing torque wrenches. PablitoOS turns any garage into an automated Smart Workshop.">
+        <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-sky-400/15 text-sky-300 border border-sky-400/30">Hardware-Enabled Vertical SaaS</span>
+        <h1 class="text-4xl sm:text-6xl font-bold tracking-tight">PablitoOS <span class="text-sky-400">SmartBay</span></h1>
+        <p class="text-lg sm:text-xl text-slate-300 max-w-3xl leading-relaxed">Uniting <strong>weight-sensing IoT shelves</strong>, <strong>anti-metal NFC tool tracking</strong>, <strong>Pick-to-Light LEDs</strong>, and <strong>zero-clutter client booking</strong> for independent car workshops.</p>
+        <div class="grid grid-cols-3 gap-4 pt-4 max-w-2xl">
+          <div class="glass-card p-4 rounded-2xl"><div class="text-2xl font-bold">350,000+</div><div class="text-xs text-slate-400">European Garages</div></div>
+          <div class="glass-card p-4 rounded-2xl"><div class="text-2xl font-bold text-emerald-400">9.4x ROI</div><div class="text-xs text-slate-400">For Shop Owners</div></div>
+          <div class="glass-card p-4 rounded-2xl"><div class="text-2xl font-bold text-sky-400">€135k</div><div class="text-xs text-slate-400">Seed Round</div></div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="slide hidden space-y-6 my-auto" data-notes="Independent garages bleed margin in 3 places: wasted billable mechanic time, stalled lifts waiting on unexpected missing parts, and €2,200/yr in lost specialty tools.">
+        <span class="text-xs font-bold uppercase tracking-wider text-rose-400">01 • The Problem</span>
+        <h2 class="text-3xl sm:text-4xl font-bold">Garages Bleed Profit on the Physical Shop Floor</h2>
+        <div class="grid sm:grid-cols-3 gap-4 pt-2">
+          <div class="glass-card p-5 rounded-2xl space-y-2"><div class="text-3xl font-bold text-rose-400">35 min/day</div><div class="text-sm font-bold">Lost Per Mechanic</div><p class="text-xs text-slate-400">Searching drawers for screws or asking who took the OBD2 scanner or torque wrench.</p></div>
+          <div class="glass-card p-5 rounded-2xl space-y-2"><div class="text-3xl font-bold text-amber-400">€70 / hr</div><div class="text-sm font-bold">Stalled Hydraulic Lifts</div><p class="text-xs text-slate-400">Cars disassembled on the lift before anyone realizes a brake disc or bolt kit is at zero stock.</p></div>
+          <div class="glass-card p-5 rounded-2xl space-y-2"><div class="text-3xl font-bold text-rose-400">€2,200 / yr</div><div class="text-sm font-bold">Lost Tools &amp; Drop-Off</div><p class="text-xs text-slate-400">Unreturned tools plus outdated phone-only scheduling that frustrates modern car owners.</p></div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="slide hidden space-y-6 my-auto" data-notes="Our 3 modules connect the client's phone directly to the physical shelf and the mechanic's bay.">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">02 • The Solution</span>
+        <h2 class="text-3xl sm:text-4xl font-bold">Closed-Loop: Client Phone → Smart Shelf → Lift Bay</h2>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="glass-card p-5 rounded-2xl border-t-4 border-sky-400 space-y-2"><div class="font-bold">1. 3-Tap Smart Booking</div><p class="text-xs text-slate-300">Checks mechanic hours, tool conflicts &amp; live stock. Missing parts shift dates &amp; trigger auto supplier orders.</p></div>
+          <div class="glass-card p-5 rounded-2xl border-t-4 border-emerald-400 space-y-2"><div class="font-bold">2. Weight &amp; NFC Shelves</div><p class="text-xs text-slate-300">HX711 load cells count screws by weight automatically. Ferrite NFC tags track every tool in 0.2s.</p></div>
+          <div class="glass-card p-5 rounded-2xl border-t-4 border-amber-400 space-y-2"><div class="font-bold">3. Pick-to-Light + Voice</div><p class="text-xs text-slate-300">Shelf LEDs light up in each mechanic's color alongside a 2D map, voice torque guide &amp; tool-return check.</p></div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="slide hidden space-y-6 my-auto" data-notes="Industrial vending cabinets from Würth cost €15,000+. Our modular ESP32 + HX711 + WS2812B rails retrofit onto existing shelves for a fraction of the cost.">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">03 • Hardware Moat</span>
+        <h2 class="text-3xl sm:text-4xl font-bold">Industrial IoT Automation at 1/10th the Cost</h2>
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="glass-card p-6 rounded-2xl space-y-2"><h3 class="font-bold text-amber-300">⚖️ Gravimetric Bin Sensing (&lt;€8/bin)</h3><p class="text-xs text-slate-300">Replaces €15,000 vending machines. Calculates exact screw count via load cells and triggers restock petitions automatically.</p></div>
+          <div class="glass-card p-6 rounded-2xl space-y-2"><h3 class="font-bold text-sky-300">💡 Multi-Mechanic LEDs + Ferrite NFC</h3><p class="text-xs text-slate-300">Carlos follows Blue LEDs, Lucía follows Green LEDs. Empty tool hooks flash Red at closing time.</p></div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="slide hidden space-y-6 my-auto" data-notes="Everything on the software side is already built and running locally on SQLite + Next.js with live IoT endpoints.">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">04 • Live Product</span>
+        <h2 class="text-3xl sm:text-4xl font-bold">Working Platform Ready for Pilot Deployment</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="glass-card p-4 rounded-2xl"><strong class="text-sky-300 block mb-1 text-sm">2D Floor Plan Editor</strong>Drag-and-drop SVG workshop blueprint + live LED locator pins.</div>
+          <div class="glass-card p-4 rounded-2xl"><strong class="text-emerald-300 block mb-1 text-sm">Smart Availability Engine</strong>Prevents double-booked mechanics, tools, and parts.</div>
+          <div class="glass-card p-4 rounded-2xl"><strong class="text-amber-300 block mb-1 text-sm">/iot Hardware Hub</strong>Ready endpoints for HX711 weight sync, NFC taps &amp; WS2812B LEDs.</div>
+          <div class="glass-card p-4 rounded-2xl"><strong class="text-purple-300 block mb-1 text-sm">Local-First Resilience</strong>Runs on a €165 N100 mini-server — works even if internet drops.</div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="slide hidden space-y-6 my-auto" data-notes="Backed by CETRAA and CONEPA figures: 35,000–40,000 Spanish garages generate €13B/yr.">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">05 • Market Sizing</span>
+        <h2 class="text-3xl sm:text-4xl font-bold">€840M European TAM • 11% Annual SaaS Growth</h2>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="glass-card p-6 rounded-3xl"><div class="text-xs text-slate-400">TAM • EUROPE</div><div class="text-3xl font-bold mt-1">€840M/yr</div><p class="text-xs text-slate-400 mt-2">350,000+ independent workshops</p></div>
+          <div class="glass-card p-6 rounded-3xl ring-1 ring-sky-400/40"><div class="text-xs text-sky-300">SAM • IBERIA</div><div class="text-3xl font-bold text-sky-300 mt-1">€67.2M/yr</div><p class="text-xs text-slate-400 mt-2">28,000 multi-mechanic SMEs (CETRAA/CONEPA)</p></div>
+          <div class="glass-card p-6 rounded-3xl ring-1 ring-emerald-400/50"><div class="text-xs text-emerald-300">SOM • YEAR 5</div><div class="text-3xl font-bold text-emerald-300 mt-1">€4.29M/yr</div><p class="text-xs text-slate-400 mt-2">1,100 connected garages (~3.1% of Spain)</p></div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="slide hidden space-y-5 my-auto" data-notes="Three high-margin revenue streams with under 6% annual churn because physical smart shelves lock in the workflow.">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">06 • Business Model</span>
+        <h2 class="text-3xl font-bold">Hardware-Enabled SaaS + Embedded B2B Parts Margin</h2>
+        <div class="grid sm:grid-cols-3 gap-4 text-xs">
+          <div class="glass-card p-5 rounded-2xl"><div class="text-2xl font-bold">€1,490</div><div class="font-semibold text-sky-300 mt-1">Turnkey Smart Kit</div><p class="text-slate-400 mt-1">54% hardware gross margin at scale (€680 COGS)</p></div>
+          <div class="glass-card p-5 rounded-2xl ring-1 ring-sky-400/50"><div class="text-2xl font-bold text-sky-300">€199 / mo</div><div class="font-semibold text-white mt-1">Core SaaS Subscription</div><p class="text-slate-400 mt-1">86% gross margin • &lt;6% annual churn</p></div>
+          <div class="glass-card p-5 rounded-2xl ring-1 ring-emerald-400/50"><div class="text-2xl font-bold text-emerald-300">2.0% Rebate</div><div class="font-semibold text-white mt-1">Automated Parts Orders</div><p class="text-slate-400 mt-1">~€70/mo extra B2B distributor margin per shop</p></div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="slide hidden space-y-6 my-auto" data-notes="Simple math any workshop owner understands in 30 seconds: €1,885/mo gained vs €199/mo cost.">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">07 • Customer ROI</span>
+        <h2 class="text-3xl sm:text-4xl font-bold">9.4x Monthly ROI • Hardware Payback in 26 Days</h2>
+        <div class="grid sm:grid-cols-3 gap-4 text-center">
+          <div class="glass-card p-6 rounded-3xl"><div class="text-xs text-slate-400">27.5 Recovered Hours/Mo</div><div class="text-3xl font-bold text-emerald-400 mt-1">+€1,705</div></div>
+          <div class="glass-card p-6 rounded-3xl"><div class="text-xs text-slate-400">Saved Tools &amp; Rush Fees</div><div class="text-3xl font-bold text-emerald-400 mt-1">+€180</div></div>
+          <div class="glass-card p-6 rounded-3xl ring-2 ring-sky-400"><div class="text-xs text-sky-300 font-bold">NET GAIN AFTER €199/MO</div><div class="text-3xl font-bold text-white mt-1">+€1,686/mo</div></div>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="slide hidden space-y-5 my-auto" data-notes="Cash-flow break-even in Month 16 at 55 garages, reaching €4.29M revenue and €1.70M EBITDA in Year 5.">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">08 • 5-Year Trajectory</span>
+        <h2 class="text-3xl font-bold">€4.29M Revenue &amp; €1.70M EBITDA by Year 5</h2>
+        <div class="grid sm:grid-cols-5 gap-3 text-center text-xs">
+          <div class="glass-card p-4 rounded-2xl"><div class="text-slate-400">Y1 (25)</div><div class="text-lg font-bold mt-1">€104k</div><div class="text-rose-400">-€59k</div></div>
+          <div class="glass-card p-4 rounded-2xl"><div class="text-slate-400">Y2 (95)</div><div class="text-lg font-bold mt-1">€378k</div><div class="text-emerald-400">+€47k</div></div>
+          <div class="glass-card p-4 rounded-2xl"><div class="text-slate-400">Y3 (260)</div><div class="text-lg font-bold mt-1">€1.03M</div><div class="text-emerald-400">+€285k</div></div>
+          <div class="glass-card p-4 rounded-2xl"><div class="text-slate-400">Y4 (580)</div><div class="text-lg font-bold mt-1">€2.28M</div><div class="text-emerald-400">+€791k</div></div>
+          <div class="glass-card p-4 rounded-2xl ring-2 ring-emerald-400"><div class="text-emerald-300 font-bold">Y5 (1,100)</div><div class="text-lg font-bold mt-1">€4.29M</div><div class="text-emerald-400 font-bold">+€1.70M</div></div>
+        </div>
+        <div class="grid grid-cols-4 gap-3 text-center text-xs">
+          <div class="glass-card p-3 rounded-xl"><strong>€950</strong> CAC</div>
+          <div class="glass-card p-3 rounded-xl"><strong>€11,800</strong> LTV</div>
+          <div class="glass-card p-3 rounded-xl"><strong class="text-emerald-400">12.4x</strong> LTV:CAC</div>
+          <div class="glass-card p-3 rounded-xl"><strong>Month 16</strong> Break-Even</div>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="slide hidden space-y-6 my-auto" data-notes="Ask for €135,000 Seed (or €28,000 Lean Pilot tranche) to reach cash-flow break-even and position for a €18M–€28M valuation by Year 5.">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-400">09 • The Ask</span>
+        <h2 class="text-3xl sm:text-4xl font-bold">Raising €135,000 Seed Round</h2>
+        <div class="grid sm:grid-cols-2 gap-4 text-xs">
+          <div class="space-y-2.5">
+            <div class="glass-card p-3.5 rounded-2xl flex justify-between"><span>👷 Core Team &amp; Installer (31%)</span><strong>€42,000</strong></div>
+            <div class="glass-card p-3.5 rounded-2xl flex justify-between"><span>📦 35-Shop Hardware Batch (21%)</span><strong>€28,000</strong></div>
+            <div class="glass-card p-3.5 rounded-2xl flex justify-between"><span>🔌 Custom PCB + CE Marking (19%)</span><strong>€26,000</strong></div>
+          </div>
+          <div class="space-y-2.5">
+            <div class="glass-card p-3.5 rounded-2xl flex justify-between"><span>🚀 Motortec Expo &amp; GTM (18%)</span><strong>€24,000</strong></div>
+            <div class="glass-card p-3.5 rounded-2xl flex justify-between"><span>🛡️ Legal &amp; Reserve (11%)</span><strong>€15,000</strong></div>
+            <div class="glass-card p-3.5 rounded-2xl ring-1 ring-emerald-400 flex justify-between text-emerald-300 font-bold"><span>Projected Y5 Valuation</span><span>€18M – €28M</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 mt-6 border-t border-white/10 flex items-center justify-between">
+        <div id="dots" class="flex items-center gap-2"></div>
+        <span class="text-xs text-slate-400">← / → or Space to navigate</span>
+      </div>
+    </div>
+
+    <div id="notes-box" class="hidden glass-panel rounded-2xl p-4 text-xs sm:text-sm">
+      <strong class="text-sky-400 block mb-1">🎙️ Presenter Notes:</strong>
+      <p id="notes-text" class="text-slate-300"></p>
+    </div>
+  </div>
+
+  <script>
+    let idx = 0, showNotes = false;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.getElementById('dots');
+    slides.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.onclick = () => { idx = i; render(); };
+      dots.appendChild(b);
+    });
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('hidden', i !== idx));
+      document.getElementById('slide-counter').textContent = 'Slide ' + (idx + 1) + ' / ' + slides.length;
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || '';
+      Array.from(dots.children).forEach((d, i) => {
+        d.className = i === idx ? 'h-2.5 w-7 rounded-full bg-sky-400 transition-all' : 'h-2.5 w-2.5 rounded-full bg-white/20 transition-all';
+      });
+    }
+    function nextSlide() { idx = (idx + 1) % slides.length; render(); }
+    function prevSlide() { idx = (idx - 1 + slides.length) % slides.length; render(); }
+    function toggleNotes() {
+      showNotes = !showNotes;
+      document.getElementById('notes-box').classList.toggle('hidden', !showNotes);
+    }
+    window.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+    });
+    render();
+  </script>
+</body>
+</html>

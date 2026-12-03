@@ -7,6 +7,9 @@
 
 ## 📚 Project Documentation & Business Study
 
+- 🎨 **[Visual Startup & Engineering Blueprint (`docs/visual-startup-blueprint.html`)](docs/visual-startup-blueprint.html)** — Interactive dark-glass handbook: problem analysis, workshop ROI calculator, smart shelf BOM, 18-month roadmap, and 5-year financials. Open it in any browser.
+- 📊 **[Investor Pitch Deck (`docs/investor-pitch-deck.html`)](docs/investor-pitch-deck.html)** — 10-slide presentation with keyboard navigation (← / → / Space) and presenter speaker notes. Open it in any browser.
+
 - 📦 **[Master Bill of Materials & Infrastructure (`docs/MASTER_BOM_AND_MATERIALS.md`)](docs/MASTER_BOM_AND_MATERIALS.md)** — Complete hardware & infrastructure BOM (Local Edge Database Server, Rugged Bay Tablets, ESP32-S3 + HX711 Load Cells, VL53L0X ToF Sensors, Anti-Metal NTAG213 NFC Stickers, WS2812B Pick-to-Light LEDs, and Physical Shelving).
 - 🛠️ **[Smart Shelves & IoT Engineering Plan (`docs/SMART_SHELVES_IOT_PLAN.md`)](docs/SMART_SHELVES_IOT_PLAN.md)** — Mechanical & electronic design for gravimetric screw shelves, NFC tool shadowboards, and Pick-to-Light LED color protocols.
 - 🚀 **[Startup Market Investigation & 5-Year Financial Study (`docs/STARTUP_BUSINESS_AND_FINANCIAL_STUDY.md`)](docs/STARTUP_BUSINESS_AND_FINANCIAL_STUDY.md)** — Spanish & European aftermarket analysis (CETRAA/CONEPA data), TAM/SAM/SOM, Hardware-Enabled SaaS business model, initial Pre-Seed/Seed capital needed, unit economics, and 5-year revenue/EBITDA forecast.

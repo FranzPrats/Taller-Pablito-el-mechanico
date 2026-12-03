@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PablitoOS — Visual Startup & Engineering Blueprint</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background-color: #050811;
+      background-image:
+        radial-gradient(ellipse 75% 55% at 15% -10%, rgba(56, 189, 248, 0.22), transparent 60%),
+        radial-gradient(ellipse 65% 50% at 88% 8%, rgba(99, 102, 241, 0.20), transparent 58%),
+        radial-gradient(ellipse 70% 60% at 50% 105%, rgba(14, 165, 233, 0.14), transparent 60%);
+      background-attachment: fixed;
+      color: #f8fafc;
+    }
+    .glass-panel {
+      background: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.04) 50%, rgba(255,255,255,0.06) 100%);
+      backdrop-filter: blur(32px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 24px 48px -12px rgba(0,0,0,0.65), inset 0 1px 1px rgba(255,255,255,0.25);
+    }
+    .glass-card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .liquid-btn {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      border: 1px solid rgba(255,255,255,0.35);
+      box-shadow: 0 8px 24px -4px rgba(14,165,233,0.45), inset 0 1px 1px rgba(255,255,255,0.45);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="antialiased p-4 sm:p-8 min-h-screen">
+  <div class="max-w-6xl mx-auto space-y-6">
+    <header class="glass-panel rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-400/15 text-sky-300 border border-sky-400/30">
+            ⚡ Hardware-Enabled SaaS • IoT Smart Workshop Blueprint
+          </span>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            PablitoOS (Taller Pablito SmartBay)
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Visual engineering &amp; business handbook: problem analysis, interactive shop ROI calculator, smart shelf &amp; NFC blueprints, Master BOM, 18-month roadmap, and 5-year financials.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <div class="text-2xl font-bold text-white">€4.29M</div>
+            <div class="text-xs text-slate-400">Year 5 Revenue</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center">
+            <div class="text-2xl font-bold text-emerald-400">12.4x</div>
+            <div class="text-xs text-slate-400">LTV : CAC Ratio</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mt-6 flex flex-wrap gap-2 pt-5 border-t border-white/10">
+        <button onclick="switchTab('vision')" data-tab="vision" class="tab-btn liquid-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold">1. Problem &amp; Interactive ROI</button>
+        <button onclick="switchTab('hardware')" data-tab="hardware" class="tab-btn glass-card px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-300">2. Smart Shelves &amp; Master BOM</button>
+        <button onclick="switchTab('roadmap')" data-tab="roadmap" class="tab-btn glass-card px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-300">3. Execution &amp; UX Roadmap</button>
+        <button onclick="switchTab('financials')" data-tab="financials" class="tab-btn glass-card px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-300">4. Investment &amp; 5-Year Growth</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1 -->
+    <section id="panel-vision" class="tab-panel space-y-6">
+      <div class="grid md:grid-cols-2 gap-5">
+        <div class="glass-panel rounded-3xl p-6 space-y-4">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300">✕ Traditional Garage Bottlenecks</span>
+          <h3 class="text-lg font-bold text-white">Why Garages Lose 18% of Billable Capacity</h3>
+          <div class="space-y-2.5 text-sm">
+            <div class="glass-card p-3.5 rounded-2xl flex justify-between"><span>🔍 Hunting tools &amp; checking screw bins</span><strong class="text-rose-400">-35 min/day</strong></div>
+            <div class="glass-card p-3.5 rounded-2xl flex justify-between"><span>🛑 Lift stalled on missing part</span><strong class="text-rose-400">-€70/hr</strong></div>
+            <div class="glass-card p-3.5 rounded-2xl flex justify-between"><span>🔧 Unreturned specialty tools/yr</span><strong class="text-rose-400">-€2,200/yr</strong></div>
+          </div>
+        </div>
+        <div class="glass-panel rounded-3xl p-6 space-y-4">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300">✓ PablitoOS SmartBay Automation</span>
+          <h3 class="text-lg font-bold text-white">Closed-Loop Physical + Digital Control</h3>
+          <div class="space-y-2.5 text-sm">
+            <div class="glass-card p-3.5 rounded-2xl flex justify-between"><span>💡 Pick-to-Light LEDs + 2D Map</span><strong class="text-emerald-400">3 sec locate</strong></div>
+            <div class="glass-card p-3.5 rounded-2xl flex justify-between"><span>⚖️ HX711 weight bins + Auto-Order</span><strong class="text-emerald-400">0 stockouts</strong></div>
+            <div class="glass-card p-3.5 rounded-2xl flex justify-between"><span>📲 Ferrite NFC + Tool-Return Check</span><strong class="text-emerald-400">0 lost tools</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-3xl p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-white mb-1">Interactive Workshop ROI Calculator</h2>
+        <p class="text-sm text-slate-400 mb-6">Slide to test real monthly value created for any garage size.</p>
+        <div class="grid lg:grid-cols-2 gap-8 items-center">
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span>Mechanics</span><strong id="lbl-mechs" class="text-sky-400">3 mechanics</strong></div>
+              <input id="rng-mechs" type="range" min="1" max="10" value="3" oninput="calcRoi()" class="w-full accent-sky-400" />
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span>Hourly Labor Rate</span><strong id="lbl-rate" class="text-sky-400">€62 / hr</strong></div>
+              <input id="rng-rate" type="range" min="40" max="110" value="62" oninput="calcRoi()" class="w-full accent-sky-400" />
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span>Minutes Saved / Mechanic / Day</span><strong id="lbl-mins" class="text-sky-400">25 min / day</strong></div>
+              <input id="rng-mins" type="range" min="10" max="45" value="25" oninput="calcRoi()" class="w-full accent-sky-400" />
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="glass-card rounded-2xl p-5"><div class="text-xs text-slate-400">Gross Value / Mo</div><div id="out-monthly" class="text-2xl font-bold text-emerald-400 mt-1">€1,885 / mo</div></div>
+            <div class="glass-card rounded-2xl p-5"><div class="text-xs text-slate-400">Net Gain After SaaS</div><div id="out-net" class="text-2xl font-bold text-white mt-1">+€1,686 / mo</div></div>
+            <div class="glass-card rounded-2xl p-5"><div class="text-xs text-slate-400">ROI Multiple</div><div id="out-mult" class="text-2xl font-bold text-sky-400 mt-1">9.5x ROI</div></div>
+            <div class="glass-card rounded-2xl p-5"><div class="text-xs text-slate-400">€1,490 Kit Payback</div><div id="out-payback" class="text-2xl font-bold text-amber-400 mt-1">26 days</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="panel-hardware" class="tab-panel hidden space-y-6">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap justify-between gap-3">
+          <h2 class="text-xl font-bold">5-Layer Master Bill of Materials (€1,536 Single Shop • €680 Bulk • €45 PoC)</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3.5 text-xs">
+          <div class="glass-card rounded-2xl p-4 space-y-2"><div class="font-bold text-sky-400">1. Local DB (€405)</div><p class="text-slate-300">Intel N100 Fanless Server + 1TB Backup SSD + 650VA UPS + Wi-Fi 6 AP</p></div>
+          <div class="glass-card rounded-2xl p-4 space-y-2"><div class="font-bold text-indigo-400">2. Terminals (€525)</div><p class="text-slate-300">2x IP65 Oil-Proof 10.5" Tablets + 2x Lift VESA Arms + Thermal Label Printer</p></div>
+          <div class="glass-card rounded-2xl p-4 space-y-2"><div class="font-bold text-amber-400">3. Sensors (€165)</div><p class="text-slate-300">4x ESP32-S3 + 24x Bin Load Cells (HX711) + 4x 20kg Pads + 8x Laser ToF + 16x Switches</p></div>
+          <div class="glass-card rounded-2xl p-4 space-y-2"><div class="font-bold text-emerald-400">4. NFC &amp; LEDs (€182)</div><p class="text-slate-300">100x Anti-Metal NTAG213 + 100x Bin Tags + 4x Wristbands + 3x PN532 + 10m WS2812B</p></div>
+          <div class="glass-card rounded-2xl p-4 space-y-2"><div class="font-bold text-rose-400">5. Shelving (€259)</div><p class="text-slate-300">2x 4-Tier Steel Racks + 2x Pegboards + 8m Aluminum LED Channels + 2kg PETG</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="panel-roadmap" class="tab-panel hidden space-y-4">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="text-xl font-bold">18-Month Execution &amp; UX Improvement Plan</h2>
+        <div class="glass-card p-4 rounded-2xl border-l-4 border-emerald-400"><strong class="text-emerald-300 text-xs">PHASE 1 (M1–M3) • READY</strong><div class="font-bold mt-0.5">Dark Liquid Glass App + Local SQLite + €45 Tabletop Smart Shelf PoC</div></div>
+        <div class="glass-card p-4 rounded-2xl border-l-4 border-sky-400"><strong class="text-sky-300 text-xs">PHASE 2 (M4–M6)</strong><div class="font-bold mt-0.5">Custom 8-Ch ESP32+HX711 Carrier PCB + 5 Local Pilot Workshops</div></div>
+        <div class="glass-card p-4 rounded-2xl border-l-4 border-indigo-400"><strong class="text-indigo-300 text-xs">PHASE 3 (M7–M10)</strong><div class="font-bold mt-0.5">1-Tap WhatsApp Video Repair Approvals + NFC Wristbands + CE Certification</div></div>
+        <div class="glass-card p-4 rounded-2xl border-l-4 border-amber-400"><strong class="text-amber-300 text-xs">PHASE 4 (M11–15) • BREAK-EVEN</strong><div class="font-bold mt-0.5">B2B Parts Distributor API (2% Rebate) + Motortec Madrid + 55 Paying Garages</div></div>
+        <div class="glass-card p-4 rounded-2xl border-l-4 border-purple-400"><strong class="text-purple-300 text-xs">PHASE 5 (M16–24)</strong><div class="font-bold mt-0.5">AI OBD2 Pre-Diagnostics + Injection-Molded Brackets (€680 COGS) + EU Expansion</div></div>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="panel-financials" class="tab-panel hidden space-y-6">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-4">
+        <h2 class="text-xl font-bold">5-Year Financial Growth (€135k Seed → €4.29M Revenue / €1.70M EBITDA)</h2>
+        <div class="grid sm:grid-cols-5 gap-3 text-center text-xs">
+          <div class="glass-card p-4 rounded-2xl"><div class="text-slate-400">Year 1 (25)</div><div class="text-lg font-bold mt-1">€104k</div><div class="text-rose-400">-€59k EBITDA</div></div>
+          <div class="glass-card p-4 rounded-2xl"><div class="text-slate-400">Year 2 (95)</div><div class="text-lg font-bold mt-1">€378k</div><div class="text-emerald-400">+€47k EBITDA</div></div>
+          <div class="glass-card p-4 rounded-2xl"><div class="text-slate-400">Year 3 (260)</div><div class="text-lg font-bold mt-1">€1.03M</div><div class="text-emerald-400">+€285k EBITDA</div></div>
+          <div class="glass-card p-4 rounded-2xl"><div class="text-slate-400">Year 4 (580)</div><div class="text-lg font-bold mt-1">€2.28M</div><div class="text-emerald-400">+€791k EBITDA</div></div>
+          <div class="glass-card p-4 rounded-2xl ring-1 ring-sky-400"><div class="text-sky-300">Year 5 (1,100)</div><div class="text-lg font-bold mt-1">€4.29M</div><div class="text-emerald-400 font-bold">+€1.70M (40%)</div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function switchTab(name) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + name).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = btn.dataset.tab === name
+          ? 'tab-btn liquid-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold'
+          : 'tab-btn glass-card px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-300';
+      });
+    }
+    function calcRoi() {
+      const mechs = Number(document.getElementById('rng-mechs').value);
+      const rate = Number(document.getElementById('rng-rate').value);
+      const mins = Number(document.getElementById('rng-mins').value);
+      document.getElementById('lbl-mechs').textContent = mechs + (mechs === 1 ? ' mechanic' : ' mechanics');
+      document.getElementById('lbl-rate').textContent = '€' + rate + ' / hr';
+      document.getElementById('lbl-mins').textContent = mins + ' min / day';
+      const grossValue = Math.round(((mechs * mins * 22) / 60) * rate + 60 * mechs);
+      const saasFee = mechs <= 2 ? 149 : mechs <= 5 ? 199 : 299;
+      const netGain = grossValue - saasFee;
+      document.getElementById('out-monthly').textContent = '€' + grossValue.toLocaleString() + ' / mo';
+      document.getElementById('out-net').textContent = '+€' + netGain.toLocaleString() + ' / mo';
+      document.getElementById('out-mult').textContent = (grossValue / saasFee).toFixed(1) + 'x ROI';
+      document.getElementById('out-payback').textContent = Math.max(7, Math.round((1490 / Math.max(100, netGain)) * 30)) + ' days';
+    }
+    calcRoi();
+  </script>
+</body>
+</html>
