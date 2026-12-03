@@ -1,0 +1,227 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id @default(cuid())
+  name           String
+  email          String   @unique
+  passwordHash   String
+  role           String   @default("CLIENT") // CLIENT | MECHANIC | ADMIN
+  phone          String?
+  specialtyEs    String?
+  specialtyEn    String?
+  calendarColor  String   @default("#f97316")
+  workStartHour  Int      @default(8)
+  workEndHour    Int      @default(18)
+  createdAt      DateTime @default(now())
+
+  vehicles             Vehicle[]
+  clientAppointments   Appointment[]      @relation("ClientAppointments")
+  mechanicAppointments Appointment[]      @relation("MechanicAppointments")
+  checkedOutTools      Tool[]             @relation("ToolHolder")
+  notifications        Notification[]
+  requestedPetitions   PurchasePetition[] @relation("PetitionRequester")
+  approvedPetitions    PurchasePetition[] @relation("PetitionApprover")
+}
+
+model Vehicle {
+  id           String        @id @default(cuid())
+  ownerId      String
+  owner        User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  make         String
+  model        String
+  year         Int
+  licensePlate String        @unique
+  vin          String?
+  color        String?
+  notes        String?
+  createdAt    DateTime      @default(now())
+  appointments Appointment[]
+}
+
+model WorkshopZone {
+  id            String          @id @default(cuid())
+  code          String          @unique
+  nameEs        String
+  nameEn        String
+  type          String // LIFT | TOOL_WALL | SCREW_CABINET | PARTS_SHELF | STORAGE | BENCH | DIAGNOSTIC
+  x             Int // SVG coordinate 0..1000
+  y             Int // SVG coordinate 0..600
+  width         Int
+  height        Int
+  color         String          @default("#334155")
+  descriptionEs String?
+  descriptionEn String?
+  items         InventoryItem[]
+  tools         Tool[]
+}
+
+model InventoryItem {
+  id               String             @id @default(cuid())
+  sku              String             @unique
+  nameEs           String
+  nameEn           String
+  category         String // SCREWS | BRAKES | FILTERS | FLUIDS | ELECTRICAL | SUSPENSION | PERFORMANCE | OTHER
+  unit             String             @default("pcs")
+  quantity         Int                @default(0)
+  reservedQty      Int                @default(0)
+  minThreshold     Int                @default(5)
+  unitCost         Float              @default(0)
+  zoneId           String
+  zone             WorkshopZone       @relation(fields: [zoneId], references: [id])
+  binCode          String // e.g. "Cajón B3 / Drawer B3"
+  mapX             Int? // Optional fine X coordinate inside SVG
+  mapY             Int? // Optional fine Y coordinate inside SVG
+  supplierName     String             @default("AutoParts Ibérica S.L.")
+  supplierLeadDays Int                @default(3)
+  updatedAt        DateTime           @updatedAt
+
+  serviceReqs       ServicePartReq[]
+  purchasePetitions PurchasePetition[]
+}
+
+model Tool {
+  id               String           @id @default(cuid())
+  code             String           @unique
+  nameEs           String
+  nameEn           String
+  category         String // WRENCHES | DIAGNOSTIC | LIFTING | POWER | MEASURING | SPECIALTY
+  status           String           @default("AVAILABLE") // AVAILABLE | IN_USE | MAINTENANCE
+  homeZoneId       String
+  homeZone         WorkshopZone     @relation(fields: [homeZoneId], references: [id])
+  homeSpot         String // e.g. "Gancho #4 / Hook #4"
+  mapX             Int?
+  mapY             Int?
+  currentHolderId  String?
+  currentHolder    User?            @relation("ToolHolder", fields: [currentHolderId], references: [id])
+  lastCheckedOutAt DateTime?
+  updatedAt        DateTime         @updatedAt
+
+  serviceReqs ServiceToolReq[]
+}
+
+model ServiceTemplate {
+  id               String           @id @default(cuid())
+  code             String           @unique
+  nameEs           String
+  nameEn           String
+  type             String // FIX | MODIFICATION
+  descriptionEs    String
+  descriptionEn    String
+  estimatedMinutes Int
+  laborCost        Float
+  partReqs         ServicePartReq[]
+  toolReqs         ServiceToolReq[]
+  steps            ServiceStep[]
+  appointments     Appointment[]
+}
+
+model ServicePartReq {
+  id                String          @id @default(cuid())
+  serviceTemplateId String
+  serviceTemplate   ServiceTemplate @relation(fields: [serviceTemplateId], references: [id], onDelete: Cascade)
+  itemId            String
+  item              InventoryItem   @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  quantity          Int             @default(1)
+}
+
+model ServiceToolReq {
+  id                String          @id @default(cuid())
+  serviceTemplateId String
+  serviceTemplate   ServiceTemplate @relation(fields: [serviceTemplateId], references: [id], onDelete: Cascade)
+  toolId            String
+  tool              Tool            @relation(fields: [toolId], references: [id], onDelete: Cascade)
+}
+
+model ServiceStep {
+  id                String                    @id @default(cuid())
+  serviceTemplateId String
+  serviceTemplate   ServiceTemplate           @relation(fields: [serviceTemplateId], references: [id], onDelete: Cascade)
+  order             Int
+  titleEs           String
+  titleEn           String
+  detailsEs         String
+  detailsEn         String
+  torqueSpec        String?
+  progressEntries   AppointmentStepProgress[]
+}
+
+model Appointment {
+  id                String                    @id @default(cuid())
+  clientId          String
+  client            User                      @relation("ClientAppointments", fields: [clientId], references: [id])
+  mechanicId        String
+  mechanic          User                      @relation("MechanicAppointments", fields: [mechanicId], references: [id])
+  vehicleId         String
+  vehicle           Vehicle                   @relation(fields: [vehicleId], references: [id])
+  serviceTemplateId String
+  serviceTemplate   ServiceTemplate           @relation(fields: [serviceTemplateId], references: [id])
+  customNotes       String?
+  status            String                    @default("CONFIRMED") // PENDING_PARTS | CONFIRMED | IN_PROGRESS | COMPLETED | CANCELLED
+  scheduledStart    DateTime
+  scheduledEnd      DateTime
+  startedAt         DateTime?
+  completedAt       DateTime?
+  estimatedPrice    Float                     @default(0)
+  pickedPartsJson   String                    @default("[]") // JSON array of itemIds picked up during active job
+  checkedToolsJson  String                    @default("[]") // JSON array of toolIds checked out for this job
+  returnedToolsJson String                    @default("[]") // JSON array of toolIds confirmed returned
+  createdAt         DateTime                  @default(now())
+  updatedAt         DateTime                  @updatedAt
+
+  stepProgress      AppointmentStepProgress[]
+  purchasePetitions PurchasePetition[]
+}
+
+model AppointmentStepProgress {
+  id            String      @id @default(cuid())
+  appointmentId String
+  appointment   Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+  stepId        String
+  step          ServiceStep @relation(fields: [stepId], references: [id], onDelete: Cascade)
+  completed     Boolean     @default(false)
+  notes         String?
+  completedAt   DateTime?
+
+  @@unique([appointmentId, stepId])
+}
+
+model PurchasePetition {
+  id                    String        @id @default(cuid())
+  appointmentId         String?
+  appointment           Appointment?  @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  itemId                String
+  item                  InventoryItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  requestedQty          Int
+  status                String        @default("PENDING_APPROVAL") // PENDING_APPROVAL | ORDERED | DELIVERED | CANCELLED
+  reason                String        @default("CLIENT_BOOKING") // CLIENT_BOOKING | LOW_STOCK | MANUAL
+  supplierName          String
+  estimatedCost         Float
+  estimatedDeliveryDate DateTime
+  requestedById         String?
+  requestedBy           User?         @relation("PetitionRequester", fields: [requestedById], references: [id])
+  approvedById          String?
+  approvedBy            User?         @relation("PetitionApprover", fields: [approvedById], references: [id])
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String // BOOKING | PETITION | DELIVERY | JOB_UPDATE | TOOL_ALERT
+  titleEs   String
+  titleEn   String
+  messageEs String
+  messageEn String
+  read      Boolean  @default(false)
+  link      String?
+  createdAt DateTime @default(now())
+}
