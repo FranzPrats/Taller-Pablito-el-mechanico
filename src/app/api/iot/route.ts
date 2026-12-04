@@ -8,7 +8,17 @@ const activeLedPings = new Map<
   { targetId: string; targetType: "part" | "tool"; label: string; binOrSpot: string; color: string; expiresAt: number }
 >();
 
-export async function GET() {
+function hasValidIotKey(req: NextRequest): boolean {
+  const expected = process.env.IOT_API_KEY;
+  if (!expected) return false;
+  return req.headers.get("x-iot-api-key") === expected;
+}
+
+export async function GET(req: NextRequest) {
+  const user = await getCurrentUser();
+  if (!hasValidIotKey(req) && (!user || user.role === "CLIENT")) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
+  }
   const now = Date.now();
   for (const [k, v] of activeLedPings.entries()) {
     if (v.expiresAt < now) activeLedPings.delete(k);
@@ -19,12 +29,17 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
+  const user = await getCurrentUser();
+  const iotAuthorized = hasValidIotKey(req) || (user && user.role !== "CLIENT");
+  if (!iotAuthorized) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
+  }
+
   const body = await req.json();
   const { action } = body;
 
   // 1. Pick-to-Light LED Ping (lights up WS2812B strip on shelf/hook in mechanic's color)
   if (action === "ping_led") {
-    const user = await getCurrentUser();
     const color = body.color || user?.calendarColor || "#38bdf8";
     const targetType = body.targetType === "tool" ? "tool" : "part";
     const targetId = String(body.targetId);

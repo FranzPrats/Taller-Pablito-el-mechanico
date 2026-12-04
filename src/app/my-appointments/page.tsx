@@ -128,9 +128,40 @@ export default function MyAppointmentsPage() {
                         )}
                       </p>
                     </div>
-                    <span className="glass-pill rounded-full px-3.5 py-1 text-sm font-semibold text-sky-300">
-                      €{apt.estimatedPrice.toFixed(2)}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      {(apt.status === "PENDING_PARTS" || apt.status === "CONFIRMED") && (
+                        <button
+                          onClick={async () => {
+                            if (
+                              confirm(
+                                lang === "es"
+                                  ? "¿Cancelar esta reserva?"
+                                  : "Cancel this reservation?"
+                              )
+                            ) {
+                              const res = await fetch(`/api/appointments/${apt.id}`, {
+                                method: "PATCH",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ action: "cancel" }),
+                              });
+                              if (res.ok) {
+                                setAppointments((prev) =>
+                                  prev.map((a) =>
+                                    a.id === apt.id ? { ...a, status: "CANCELLED" } : a
+                                  )
+                                );
+                              }
+                            }
+                          }}
+                          className="glass-pill rounded-full px-3 py-1 text-xs font-semibold text-rose-300 hover:bg-rose-500/20"
+                        >
+                          {t.common.cancel}
+                        </button>
+                      )}
+                      <span className="glass-pill rounded-full px-3.5 py-1 text-sm font-semibold text-sky-300">
+                        €{apt.estimatedPrice.toFixed(2)}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-4 gap-2">

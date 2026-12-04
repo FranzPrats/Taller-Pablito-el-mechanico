@@ -296,13 +296,25 @@ export default function ActiveAppointmentPage() {
             )}
 
             {appointment.status === "CONFIRMED" || appointment.status === "PENDING_PARTS" ? (
-              <button
-                onClick={() => sendAction({ action: "start" })}
-                className="liquid-btn inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
-              >
-                <Play className="h-4 w-4" />
-                {t.dashboard.startJob}
-              </button>
+              <>
+                <button
+                  onClick={() => sendAction({ action: "start" })}
+                  className="liquid-btn inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+                >
+                  <Play className="h-4 w-4" />
+                  {t.dashboard.startJob}
+                </button>
+                <button
+                  onClick={() => {
+                    if (confirm(lang === "es" ? "¿Cancelar esta cita?" : "Cancel this appointment?")) {
+                      sendAction({ action: "cancel" });
+                    }
+                  }}
+                  className="glass-pill rounded-full px-4 py-2.5 text-xs font-semibold text-rose-300 hover:bg-rose-500/20"
+                >
+                  {t.common.cancel}
+                </button>
+              </>
             ) : appointment.status === "IN_PROGRESS" ? (
               <button
                 onClick={() => sendAction({ action: "complete" })}
@@ -311,6 +323,10 @@ export default function ActiveAppointmentPage() {
                 <CheckCircle2 className="h-4 w-4" />
                 {t.activeJob.completeJob}
               </button>
+            ) : appointment.status === "CANCELLED" ? (
+              <span className="inline-flex items-center gap-2 rounded-full border border-rose-400/30 bg-rose-400/15 px-4 py-2 text-xs font-semibold text-rose-300">
+                {t.statuses.CANCELLED}
+              </span>
             ) : (
               <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/15 px-4 py-2 text-xs font-semibold text-emerald-300">
                 <CheckCircle2 className="h-4 w-4" />
@@ -546,6 +562,24 @@ export default function ActiveAppointmentPage() {
                       )}
                     </div>
                   </button>
+                  <input
+                    type="text"
+                    disabled={appointment.status === "COMPLETED" || appointment.status === "CANCELLED"}
+                    defaultValue={sp.notes || ""}
+                    placeholder={t.activeJob.stepNotes}
+                    onBlur={(e) => {
+                      const val = e.target.value.trim();
+                      if (val !== (sp.notes || "")) {
+                        sendAction({
+                          action: "toggle_step",
+                          stepId: sp.stepId,
+                          completed: sp.completed,
+                          notes: val,
+                        });
+                      }
+                    }}
+                    className="glass-input mt-2.5 w-full rounded-xl px-3 py-1.5 text-xs placeholder:text-slate-500"
+                  />
                 </div>
               ))}
             </div>

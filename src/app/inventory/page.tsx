@@ -15,6 +15,7 @@ import {
   CheckCircle2,
   X,
   Lightbulb,
+  Trash2,
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { QrCodeModal } from "@/components/QrCodeModal";
@@ -58,7 +59,7 @@ interface ToolItem {
 }
 
 export default function InventoryPage() {
-  const { lang, t, refreshUser } = useApp();
+  const { user, lang, t, refreshUser } = useApp();
   const [tab, setTab] = useState<"parts" | "tools">("parts");
   const [items, setItems] = useState<InventoryItem[]>([]);
   const [tools, setTools] = useState<ToolItem[]>([]);
@@ -441,6 +442,20 @@ export default function InventoryPage() {
                           >
                             <ShoppingCart className="h-3.5 w-3.5" />
                           </button>
+                          {user?.role === "ADMIN" && (
+                            <button
+                              onClick={async () => {
+                                if (confirm(lang === "es" ? `¿Eliminar ${item.nameEs}?` : `Delete ${item.nameEn}?`)) {
+                                  const res = await fetch(`/api/inventory/${item.id}`, { method: "DELETE" });
+                                  if (res.ok) await loadData();
+                                }
+                              }}
+                              title={t.common.delete}
+                              className="rounded-full bg-rose-500/15 p-2 text-rose-300 hover:bg-rose-500/25"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          )}
                         </div>
                       </td>
                     </tr>

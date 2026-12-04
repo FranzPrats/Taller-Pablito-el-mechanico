@@ -3,6 +3,10 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 
 export async function GET() {
+  const user = await getCurrentUser();
+  if (!user || user.role === "CLIENT") {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
+  }
   const tools = await prisma.tool.findMany({
     include: {
       homeZone: true,

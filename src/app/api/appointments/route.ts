@@ -73,6 +73,22 @@ export async function POST(req: NextRequest) {
     const startDate = new Date(scheduledStart);
     const endDate = new Date(startDate.getTime() + service.estimatedMinutes * 60 * 1000);
 
+    // Re-verify mechanic slot is still free (prevents double-booking race conditions)
+    const overlapping = await prisma.appointment.findFirst({
+      where: {
+        mechanicId,
+        status: { notIn: ["CANCELLED", "COMPLETED"] },
+        scheduledStart: { lt: endDate },
+        scheduledEnd: { gt: startDate },
+      },
+    });
+    if (overlapping) {
+      return NextResponse.json(
+        { error: "Selected time slot was just booked. Please pick another slot." },
+        { status: 409 }
+      );
+    }
+
     // Check parts availability & compute cost
     let partsCost = 0;
     const missingParts: Array<{

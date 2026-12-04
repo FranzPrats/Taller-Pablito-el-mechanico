@@ -4,8 +4,12 @@ import { prisma } from "./prisma";
 
 export const SESSION_COOKIE = "pablito_session";
 
+const jwtSecretString = process.env.JWT_SECRET;
+if (!jwtSecretString && process.env.NODE_ENV === "production") {
+  throw new Error("JWT_SECRET environment variable must be set in production");
+}
 const secret = new TextEncoder().encode(
-  process.env.JWT_SECRET || "taller-pablito-super-secret-jwt-key-2026"
+  jwtSecretString || "taller-pablito-dev-only-jwt-secret"
 );
 
 export interface SessionPayload {

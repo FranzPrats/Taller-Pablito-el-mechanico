@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { toLocalDateKey } from "@/lib/date";
 
 export async function GET(req: NextRequest) {
   const serviceId = req.nextUrl.searchParams.get("serviceId");
@@ -105,7 +106,7 @@ export async function GET(req: NextRequest) {
     if (day.getDay() === 0) continue;
     daysChecked++;
 
-    const dateKey = day.toISOString().slice(0, 10);
+    const dateKey = toLocalDateKey(day);
 
     for (const mech of mechanics) {
       // Check candidate start hours in 60-minute increments
@@ -178,7 +179,7 @@ export async function GET(req: NextRequest) {
     allPartsInStock,
     missingParts,
     maxLeadDays,
-    earliestDate: startDay.toISOString().slice(0, 10),
+    earliestDate: toLocalDateKey(startDay),
     slots,
   });
 }

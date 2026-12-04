@@ -60,12 +60,16 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const user = await getCurrentUser();
-  if (!user || user.role === "CLIENT") {
-    return NextResponse.json({ error: "Mechanic or Admin required" }, { status: 403 });
+  if (!user) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   const { id } = await params;
   const body = await req.json();
+
+  if (user.role === "CLIENT" && body.action !== "cancel") {
+    return NextResponse.json({ error: "Mechanic or Admin required" }, { status: 403 });
+  }
 
   const appointment = await prisma.appointment.findUnique({
     where: { id },
@@ -80,6 +84,10 @@ export async function PATCH(
 
   if (!appointment) {
     return NextResponse.json({ error: "Appointment not found" }, { status: 404 });
+  }
+
+  if (user.role === "CLIENT" && appointment.clientId !== user.id) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
   const pickedParts: string[] = JSON.parse(appointment.pickedPartsJson || "[]");
@@ -119,6 +127,33 @@ export async function PATCH(
           where: { id: itemId },
           data: { quantity: nextQty, reservedQty: nextRes },
         });
+
+        // Auto-create LOW_STOCK purchase petition if stock drops below minThreshold
+        if (nextQty < item.minThreshold) {
+          const existingPending = await prisma.purchasePetition.findFirst({
+            where: {
+              itemId: item.id,
+              status: { in: ["PENDING_APPROVAL", "ORDERED"] },
+            },
+          });
+          if (!existingPending) {
+            const reorderQty = Math.max(item.minThreshold * 2 - nextQty, 5);
+            await prisma.purchasePetition.create({
+              data: {
+                itemId: item.id,
+                requestedQty: reorderQty,
+                status: "PENDING_APPROVAL",
+                reason: "LOW_STOCK",
+                supplierName: item.supplierName,
+                estimatedCost: Number((reorderQty * item.unitCost).toFixed(2)),
+                estimatedDeliveryDate: new Date(
+                  Date.now() + item.supplierLeadDays * 24 * 60 * 60 * 1000
+                ),
+                requestedById: user.id,
+              },
+            });
+          }
+        }
       }
       await prisma.appointment.update({
         where: { id },
@@ -205,6 +240,33 @@ export async function PATCH(
       },
     });
   } else if (body.action === "cancel") {
+    if (appointment.status !== "CANCELLED" && appointment.status !== "COMPLETED") {
+      // Release soft-reserved stock for any unpicked parts
+      for (const reqPart of appointment.serviceTemplate.partReqs) {
+        if (!pickedParts.includes(reqPart.itemId)) {
+          const item = await prisma.inventoryItem.findUnique({ where: { id: reqPart.itemId } });
+          if (item && item.reservedQty > 0) {
+            await prisma.inventoryItem.update({
+              where: { id: item.id },
+              data: { reservedQty: Math.max(0, item.reservedQty - reqPart.quantity) },
+            });
+          }
+        }
+      }
+      // Return any tools checked out for this appointment
+      const unreturned = checkedTools.filter((tid) => !returnedTools.includes(tid));
+      if (unreturned.length > 0) {
+        await prisma.tool.updateMany({
+          where: { id: { in: unreturned } },
+          data: { status: "AVAILABLE", currentHolderId: null },
+        });
+      }
+      // Cancel any pending purchase petitions tied to this appointment
+      await prisma.purchasePetition.updateMany({
+        where: { appointmentId: id, status: "PENDING_APPROVAL" },
+        data: { status: "CANCELLED" },
+      });
+    }
     await prisma.appointment.update({
       where: { id },
       data: { status: "CANCELLED" },

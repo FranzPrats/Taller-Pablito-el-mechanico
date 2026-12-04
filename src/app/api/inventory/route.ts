@@ -3,6 +3,10 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 
 export async function GET() {
+  const user = await getCurrentUser();
+  if (!user || user.role === "CLIENT") {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
+  }
   const items = await prisma.inventoryItem.findMany({
     include: { zone: true },
     orderBy: [{ category: "asc" }, { nameEs: "asc" }],

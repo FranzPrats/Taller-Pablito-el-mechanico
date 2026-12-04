@@ -6,6 +6,7 @@ import { Play, Clock, Car, ChevronLeft, ChevronRight } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { useApp } from "@/context/AppContext";
 import { pickLang } from "@/lib/i18n";
+import { toLocalDateKey } from "@/lib/date";
 
 interface Mechanic {
   id: string;
@@ -59,7 +60,7 @@ export default function CalendarPage() {
     return d;
   });
 
-  const todayKey = new Date().toISOString().slice(0, 10);
+  const todayKey = toLocalDateKey(new Date());
 
   return (
     <AppShell>
@@ -130,10 +131,10 @@ export default function CalendarPage() {
 
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-6">
           {weekDays.map((day) => {
-            const key = day.toISOString().slice(0, 10);
+            const key = toLocalDateKey(day);
             const isToday = key === todayKey;
             const dayApts = appointments.filter(
-              (a) => a.scheduledStart.slice(0, 10) === key && a.status !== "CANCELLED"
+              (a) => toLocalDateKey(a.scheduledStart) === key && a.status !== "CANCELLED"
             );
 
             return (
