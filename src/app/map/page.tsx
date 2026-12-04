@@ -2,9 +2,10 @@
 
 import React, { Suspense, useEffect, useState, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
-import { Save, Edit3, Eye, Plus, Package, Wrench, X, Lightbulb } from "lucide-react";
+import { Save, Edit3, Eye, Plus, Package, Wrench, X, Lightbulb, Box } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { WorkshopMap2D, MapZone, MapPin } from "@/components/WorkshopMap2D";
+import { WorkshopMap3D } from "@/components/WorkshopMap3D";
 import { useApp } from "@/context/AppContext";
 import { pickLang } from "@/lib/i18n";
 
@@ -39,7 +40,7 @@ function MapContent() {
   const highlightId = searchParams.get("highlight");
 
   const [zones, setZones] = useState<FullZone[]>([]);
-  const [mode, setMode] = useState<"viewer" | "editor">("viewer");
+  const [mode, setMode] = useState<"viewer" | "3d" | "editor">("3d");
   const [selectedZoneId, setSelectedZoneId] = useState<string | null>(null);
   const [selectedPinId, setSelectedPinId] = useState<string | null>(highlightId);
   const [litIds, setLitIds] = useState<string[]>([]);
@@ -188,6 +189,17 @@ function MapContent() {
         <div className="flex flex-wrap items-center gap-2">
           <div className="glass-pill inline-flex rounded-full p-1">
             <button
+              onClick={() => setMode("3d")}
+              className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                mode === "3d"
+                  ? "bg-sky-500 text-white shadow-sm"
+                  : "text-slate-400 hover:text-white"
+              }`}
+            >
+              <Box className="h-3.5 w-3.5" />
+              3D
+            </button>
+            <button
               onClick={() => setMode("viewer")}
               className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 mode === "viewer"
@@ -196,7 +208,7 @@ function MapContent() {
               }`}
             >
               <Eye className="h-3.5 w-3.5" />
-              {t.map.viewerMode}
+              2D
             </button>
             <button
               onClick={() => setMode("editor")}
@@ -241,19 +253,34 @@ function MapContent() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <WorkshopMap2D
-            zones={zones}
-            pins={mode === "viewer" ? pins : []}
-            mode={mode}
-            selectedZoneId={selectedZoneId}
-            selectedPinId={selectedPinId}
-            onSelectZone={(z) => setSelectedZoneId(z.id)}
-            onSelectPin={(p) => {
-              setSelectedPinId(p.id);
-              setSelectedZoneId(p.zoneId);
-            }}
-            onZonesChange={handleZonesChange}
-          />
+          {mode === "3d" ? (
+            <WorkshopMap3D
+              zones={zones}
+              pins={pins}
+              mode="viewer"
+              selectedZoneId={selectedZoneId}
+              selectedPinId={selectedPinId}
+              onSelectZone={(z) => setSelectedZoneId(z.id)}
+              onSelectPin={(p) => {
+                setSelectedPinId(p.id);
+                setSelectedZoneId(p.zoneId);
+              }}
+            />
+          ) : (
+            <WorkshopMap2D
+              zones={zones}
+              pins={mode === "viewer" ? pins : []}
+              mode={mode}
+              selectedZoneId={selectedZoneId}
+              selectedPinId={selectedPinId}
+              onSelectZone={(z) => setSelectedZoneId(z.id)}
+              onSelectPin={(p) => {
+                setSelectedPinId(p.id);
+                setSelectedZoneId(p.zoneId);
+              }}
+              onZonesChange={handleZonesChange}
+            />
+          )}
         </div>
 
         {/* Zone Inspector Liquid Glass Panel */}

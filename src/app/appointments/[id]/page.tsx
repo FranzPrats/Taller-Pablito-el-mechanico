@@ -16,9 +16,11 @@ import {
   Gauge,
   Lightbulb,
   Volume2,
+  Box,
 } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { WorkshopMap2D, MapZone, MapPin } from "@/components/WorkshopMap2D";
+import { WorkshopMap3D } from "@/components/WorkshopMap3D";
 import { useApp } from "@/context/AppContext";
 import { pickLang } from "@/lib/i18n";
 
@@ -94,6 +96,7 @@ export default function ActiveAppointmentPage() {
   const [appointment, setAppointment] = useState<FullAppointment | null>(null);
   const [zones, setZones] = useState<MapZone[]>([]);
   const [selectedPinId, setSelectedPinId] = useState<string | null>(null);
+  const [mapView, setMapView] = useState<"2d" | "3d">("3d");
   const [allLedsLit, setAllLedsLit] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [elapsedSec, setElapsedSec] = useState(0);
@@ -357,27 +360,57 @@ export default function ActiveAppointmentPage() {
                 <h2 className="text-base font-semibold text-white">
                   {t.activeJob.workshopMap}
                 </h2>
-                <button
-                  onClick={lightUpAllJobShelves}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                    allLedsLit
-                      ? "bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-400/40"
-                      : "glass-pill text-cyan-300 hover:bg-cyan-400/20"
-                  }`}
-                >
-                  <Lightbulb className="h-3.5 w-3.5" />
-                  {lang === "es"
-                    ? "Iluminar Estantes de esta Cita (LED)"
-                    : "Light Up All Job Shelves (LED)"}
-                </button>
+                <div className="flex items-center gap-2">
+                  <div className="glass-pill inline-flex rounded-full p-0.5 text-xs">
+                    <button
+                      onClick={() => setMapView("3d")}
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-semibold ${
+                        mapView === "3d" ? "bg-sky-500 text-white" : "text-slate-300"
+                      }`}
+                    >
+                      <Box className="h-3 w-3" /> 3D
+                    </button>
+                    <button
+                      onClick={() => setMapView("2d")}
+                      className={`rounded-full px-2.5 py-1 font-semibold ${
+                        mapView === "2d" ? "bg-white/18 text-white" : "text-slate-300"
+                      }`}
+                    >
+                      2D
+                    </button>
+                  </div>
+                  <button
+                    onClick={lightUpAllJobShelves}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                      allLedsLit
+                        ? "bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-400/40"
+                        : "glass-pill text-cyan-300 hover:bg-cyan-400/20"
+                    }`}
+                  >
+                    <Lightbulb className="h-3.5 w-3.5" />
+                    {lang === "es"
+                      ? "Iluminar Estantes (LED)"
+                      : "Light Up Shelves (LED)"}
+                  </button>
+                </div>
               </div>
-              <WorkshopMap2D
-                zones={zones}
-                pins={jobPins}
-                mode="job"
-                selectedPinId={selectedPinId}
-                onSelectPin={(pin) => setSelectedPinId(pin.id)}
-              />
+              {mapView === "3d" ? (
+                <WorkshopMap3D
+                  zones={zones}
+                  pins={jobPins}
+                  mode="job"
+                  selectedPinId={selectedPinId}
+                  onSelectPin={(pin) => setSelectedPinId(pin.id)}
+                />
+              ) : (
+                <WorkshopMap2D
+                  zones={zones}
+                  pins={jobPins}
+                  mode="job"
+                  selectedPinId={selectedPinId}
+                  onSelectPin={(pin) => setSelectedPinId(pin.id)}
+                />
+              )}
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
