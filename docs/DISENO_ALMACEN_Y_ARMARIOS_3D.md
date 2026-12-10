@@ -1,99 +1,64 @@
-# 🖨️ Diseño del Almacén Inteligente y Armarios Imprimibles en 3D (Traqueo de Herramientas)
+# 🖨️ Sistema Gridfinity Inteligente (42×42 mm) — Organización 3D y Traqueo de Herramientas
 
-## 1. Filosofía de Diseño: Modular 3D + Traqueo Solo de Herramientas
-Para poder imprimir todos los organizadores en una **impresora 3D doméstica estándar (cama de 220 × 220 mm)** y minimizar fallos en un entorno con grasa y polvo metálico:
-
-- **Material obligatorio:** **PETG** (o ASA). *No usar PLA*, ya que se deforma con el calor y se degrada al contacto con limpiafrenos o aceites.
-- **Parámetros de impresión recomendados:** Boquilla 0.4 mm o 0.6 mm, altura de capa 0.24 mm, **4 perímetros**, **25% relleno Gyroid** (40% en soportes de pistola de impacto o taladro).
-- **Sistema de unión:** Losetas modulares de **200 × 200 mm** con encaje **cola de milano (dovetail)** y canaletas traseras de **8 × 8 mm** para ocultar el cableado de los sensores y LEDs.
-- **Alcance actual de sensores (Solo Herramientas):**
-  - **En cada herramienta:** 1 pegatina **NFC NTAG213 Anti-Metal (con ferrita)** + 1 **imán de neodimio 6×2 mm** pegado con epoxi en el punto de apoyo.
-  - **En cada hueco/cuna 3D:** 1 **Sensor de Efecto Hall `A3144`** (sellado en una cavidad impresa de 5×5 mm, inmune a grasa/polvo) o **Micro-Switch `KW12`** (en herramientas muy pesadas) + **LED WS2812B** frontal (Pick-to-Light).
-  - **En la cabecera de cada armario de herramientas:** 1 **Lector NFC `PN532`** + 1 **ESP32-S3**. El mecánico acerca su pulsera NFC y coge las herramientas que necesita; los sensores Hall detectan qué huecos quedaron vacíos y la app las asigna automáticamente a ese mecánico.
+Basado en el estándar abierto **Gridfinity** (Zack Freedman) y en las mejores prácticas de organización de talleres en impresión 3D (bandejas con silueta exacta en negativo, rebajes para dedos, etiquetas bicolor en relieve y racks verticales de alicates), adaptado con **sensores ocultos para traqueo exclusivo de herramientas**.
 
 ---
 
-## 2. Distribución del Almacén Imaginario (6 m × 4 m = 24 m²)
+## 1. Las 5 Claves de un Cajón 3D Profesional (Inspiración Real)
 
-```
-┌──────────────────────────────────────────────────────────┐
-│  [ARM-02]      [      ARM-03: Especiales      ] [ARM-04] │
-│  Potencia      (Frenos, Suspensión y Motor)     Tornill. │
-│  y OBD2 📡              📡 SENSORES               (3D)   │
-│                                                          │
-│  [ARM-01]          ┌──────────────────┐         [ARM-05] │
-│  Llaves y          │ Isla Preparación │         Recamb.  │
-│  Apriete           │  Tablet + NFC    │         Básicos  │
-│  📡 SENSORES       └──────────────────┘                  │
-│                                                 [ARM-06] │
-│                                                 Fluidos  │
-└───────────────────══ ACCESO ELEVADORES ══────────────────┘
-```
-
-- **Lado Oeste y Norte (`ARM-01`, `ARM-02`, `ARM-03`):** Zona de **Herramientas Traqueadas con Sensores**, justo al entrar para ahorrar pasos.
-- **Lado Este (`ARM-04`, `ARM-05`, `ARM-06`):** Zona de **Piezas Básicas y Consumibles** en cajas 3D modulares (sin sensores de momento, pero con 2 mm de holgura para poder añadir células de carga HX711 en el futuro).
-- **Centro:** **Isla de Preparación** con la tablet del taller para dejar la bandeja de la cita antes de ir al elevador.
+1. **Rejilla Base Universal Gridfinity (42 × 42 mm):**
+   - Todo el fondo de cada cajón se cubre con placas base Gridfinity de 4×4 o 5×5 celdas (imprimibles en cualquier cama de 220×220 mm).
+   - **Ventaja oculta para sensores:** Cada celda de 42×42 mm ya incluye de diseño **4 alojamientos cilíndricos de 6 × 2 mm** pensados para imanes. En los huecos de herramientas traqueadas, sustituimos un imán de la base por un **Sensor Efecto Hall `A3144`** cableado por debajo de la rejilla.
+2. **Bandejas "Shadowbox" en Negativo (Silueta Exacta + Rebajes de Dedo):**
+   - Para sacar la forma exacta de tu carraca, dinamométrica, taladro o escáner OBD2 sin saber modelar en 3D: haz una foto cenital sobre un folio A4 blanco y súbela a **Tooltrace.ai** o **Gridfinity Generator / Fusion 360 Canvas** → te genera el `.STL` exacto con la silueta de tu herramienta + **rebajes semicirculares** a los lados para meter los dedos cómodamente.
+3. **Código de Colores por Familia + Etiquetas Bicolor en Relieve:**
+   - **Gris antracita / Negro PETG:** Cuerpo principal de bandejas (disimula grasa y da estética Snap-On / taller profesional).
+   - **Naranja / Azul / Verde (o cambio de filamento en las últimas 2 capas):** Etiquetas en relieve (`M8×25`, `10mm`, `13mm`, `17mm`) legibles de un vistazo incluso con poca luz.
+4. **Racks Verticales para Alicates y Vasos:**
+   - Guardar los alicates **de canto** en un peine vertical 3D ahorra hasta un **70 % de superficie de cajón**.
+   - Los vasos se colocan en bloques Gridfinity en vertical (cortos) y tumbados (largos) con la medida en relieve al frente.
+5. **Cajitas con Fondo Curvo (Scoop) para Tornillería (`ARM-04`):**
+   - El frente interior de cada cajita lleva una rampa curva de radio 15 mm para deslizar tornillos y arandelas hacia fuera con un solo dedo.
 
 ---
 
-## 3. Diseño Detallado de los 6 Armarios
+## 2. Distribución en Carro de Taller + Armarios Modulares (Almacén 6 m × 4 m)
 
-### `ARM-01` — Panel de Llaves y Apriete *(Traqueado 📡)*
-- **Formato 3D:** Pared Shadowboard compuesta por placas de 200×200 mm con cunas silueteadas a medida.
-- **Herramientas y sensores:**
-  1. `TL-TRQ-01` Llave Dinamométrica 20–200 Nm → Doble cuna horizontal + Hall `A3144` + LED.
-  2. `TL-SCK-02` Carraca 1/2" + Bandeja de Vasos 8–32 mm → Base inclinada + Hall en la carraca.
-  3. `TL-WRN-10` Juego de Llaves Fijas Combinadas 8–19 mm → Peine escalonado 3D + Hall en las 3 llaves más usadas (10, 13, 17 mm) o en el bloque extraíble.
-  4. `TL-ALN-09` Juego Llaves Allen y Torx → Bloque 3D a 30° + Hall en el estuche.
-  5. `TL-SCR-11` Set Destornilladores (Plano/Phillips/Torx) → Riel perforado superior + LED de zona.
+### Zona A — Carro / Armario de Herramientas Traqueadas con Sensores (`ARM-01` a `ARM-03`)
+*Traqueo activo: 1 Lector NFC `PN532` (pulsera del mecánico) + Sensor Hall `A3144` / Micro-Switch `KW12` por herramienta + LED `WS2812B` Pick-to-Light en el borde del cajón/módulo.*
 
-### `ARM-02` — Estación de Potencia, Neumática y Diagnosis *(Traqueado 📡)*
-- **Formato 3D:** Soportes tipo "funda/holster" impresos en PETG (40% relleno) con refuerzo de tornillos M5 + canal para cargadores 220V.
-- **Herramientas y sensores:**
-  1. `TL-IMP-03` Pistola de Impacto 1200 Nm → Holster vertical + Micro-switch `KW12` + NFC Anti-Metal.
-  2. `TL-DRL-12` Atornillador / Taladro 18V → Holster + Micro-switch `KW12`.
-  3. `TL-OBD-08` Escáner Autel OBD2 → Base inclinada de carga impresa en 3D + Sensor Hall.
-  4. `TL-MLT-13` Multímetro Digital → Cuna con clip para puntas + Sensor Hall.
-  5. `TL-LGT-14` 2× Linternas LED de Inspección → Base magnética 3D + Sensor Hall.
+- **Cajón 1 (Carracas, Vasos y Apriete — Estilo Gridfinity Antracita/Azul):**
+  - Llave Dinamométrica 20–200 Nm (silueta negativa con rebajes de dedo + Hall)
+  - Carracas 1/2" y 1/4" + Alargadores + Articulación cardan (Hall en carracas)
+  - Bloques Gridfinity de Vasos Métricos 5–32 mm (cortos y largos) + Puntas Torx/Allen con medidas en relieve
+- **Cajón 2 (Llaves Combinadas, Alicates y Destornilladores):**
+  - Peines inclinados para Llaves Combinadas 8–19 mm
+  - Rack vertical de ranuras para Alicates, Tenazas, Cortacables y Mordazas Grip
+  - Bandeja con silueta negativa para Destornilladores (Plano/Phillips/Torx) y Calibre/Pie de Rey Digital
+- **Cajón 3 (Herramientas Especiales de Frenos y Suspensión):**
+  - Reposicionador de Pistones de Freno + Purgador de Frenos al Vacío (Hall)
+  - Compresor de Muelles + Extractor de Rótulas (Micro-Switch KW12)
+  - Llave Extractora de Filtro de Aceite (Hall)
+- **Estación Superior / Pared (`ARM-02` — Potencia y Diagnosis):**
+  - Holsters 3D en PETG (40% relleno) para **Taladro 18V** y **Pistola de Impacto 1200 Nm** (Micro-Switch `KW12` bajo el cuerpo)
+  - Base inclinada 3D para **Escáner Autel OBD2** (con paso inferior USB-C + Hall), **Multímetro Digital** y **2× Linternas LED**
 
-### `ARM-03` — Armario de Herramientas Especiales *(Traqueado 📡)*
-- **Formato 3D:** 3 cajones anchos con bandejas tipo *Gridfinity* (200×200 mm) con el contorno exacto de cada útil ("espuma digital" impresa).
-- **Herramientas y sensores:**
-  1. `TL-BRK-05` Reposicionador de Pistones de Freno (Cajón 1) → Cavidad a medida + Hall.
-  2. `TL-BLD-16` Purgador de Frenos al Vacío (Cajón 1) → Cavidad a medida + Hall.
-  3. `TL-SPR-06` Compresor de Muelles de Suspensión (Cajón 2) → Doble apoyo reforzado + Micro-switch.
-  4. `TL-BLJ-15` Extractor de Rótulas (Cajón 2) → Cavidad a medida + Hall.
-  5. `TL-OFL-04` Llave Extractora de Filtro de Aceite (Cajón 3) → Gancho/cuna + Hall.
-  6. `TL-CAL-17` Pie de Rey Digital 150 mm (Cajón 3) → Bandeja acolchada + Hall.
-
-### `ARM-04` — Torre de Tornillería y Electricidad Básica *(Organización 3D)*
-- **Formato 3D:** Cajitas extraíbles tipo Gridfinity (múltiplos de 42×42 mm) con frontal inclinado y portatarjetas QR.
-- **Lista de piezas básicas:** Tornillos hexagonales M6, M8, M10, M12 (8.8 y 10.9), tornillos brida M10×40 (pinzas de freno), Allen inox M6, tuercas autoblocantes, arandelas de cobre M14 (cárter), grapas de plástico de paragolpes, bridas de nylon, fusibles Mini/ATO, terminales Faston y bombillas H7/W5W.
-
-### `ARM-05` — Estantería de Recambios de Alta Rotación *(Organización 3D)*
-- **Formato 3D:** Estantería metálica de 3 alturas con separadores de carril y portacódigos QR impresos en 3D.
-- **Lista de piezas básicas:**
-  - **Nivel 1 (Abajo — Pesado):** Discos de freno ventilados, kits de suspensión/embrague.
-  - **Nivel 2 (Medio):** Juegos de pastillas de freno, filtros de aceite y combustible.
-  - **Nivel 3 (Arriba — Ligero):** Filtros de aire y habitáculo, bujías Iridium, escobillas limpiaparabrisas y correas auxiliares.
-
-### `ARM-06` — Módulo de Fluidos, Químicos y Limpieza *(Organización 3D)*
-- **Formato 3D:** Soportes circulares en PETG para 8 sprays (evitan vuelcos) + dispensador de pared impreso para cajas de guantes + bandeja inferior antiderrame.
-- **Lista de piezas básicas:** Aceite sintético 5W-30 y 5W-40 (garrafas 5L), líquido de frenos DOT 4, anticongelante G12/G13, sprays (limpiafrenos, WD-40, grasa de cobre, limpiacontactos), guantes de nitrilo (M/L/XL) y papel industrial.
+### Zona B — Piezas Básicas y Consumibles (`ARM-04` a `ARM-06`, sin sensores por ahora)
+- **Cajón / Torre de Tornillería Gridfinity (`ARM-04` — Negro/Naranja con etiquetas en relieve):**
+  - Tornillos M6, M8, M10, M12 (8.8 y 10.9), tornillos brida M10×40 pinzas, Allen inox M6, tuercas autoblocantes, arandelas de cobre M14 (cárter), grapas de parachoques, bridas, fusibles Mini/ATO y bombillas H7/W5W.
+- **Estantería de Recambios de Alta Rotación (`ARM-05` — 3 Niveles):**
+  - Nivel 1: Discos de freno 312 mm, kits suspensión/embrague • Nivel 2: Pastillas Brembo, filtros aceite • Nivel 3: Filtros aire/habitáculo, bujías, escobillas, correas.
+- **Módulo de Fluidos y Seguridad (`ARM-06`):**
+  - Cubeta antiderrame inferior (garrafas 5L 5W-30/5W-40, DOT 4, G12), bandeja 3D para 8 sprays (limpiafrenos, WD-40, grasa cobre) y dispensador de pared 3D para guantes de nitrilo.
 
 ---
 
-## 4. Lista de Sensores Necesarios (Solo para Traqueo de Herramientas)
+## 3. Cómo Construir tus Propios Módulos Gridfinity + Sensores (Guía Rápida)
 
-| Componente | Cantidad (para 16 herramientas) | Función | Coste Est. |
-| :--- | :---: | :--- | :---: |
-| **ESP32-S3 DevKitC** | 3 uds (1 por armario) | Cerebro Wi-Fi conectado a `/api/iot` | €21 |
-| **Sensores Efecto Hall `A3144`** | 14 uds | Detectan presencia sin piezas móviles (inmune a grasa) | €5 |
-| **Imanes de Neodimio 6×2 mm** | 20 uds | Pegados con epoxi en las herramientas para activar el Hall | €4 |
-| **Micro-Switches `KW12`** | 4 uds | Para herramientas pesadas (pistola impacto, taladro, compresor) | €3 |
-| **Lectores NFC `PN532`** | 3 uds (1 por armario) | Identifican al mecánico (pulsera NFC) al acercarse | €21 |
-| **Pegatinas NFC `NTAG213` Anti-Metal** | 25 uds | Identificación individual en acero + escaneo con móvil | €10 |
-| **Pulseras Silicona NFC `NTAG213`** | 4 uds | 1 por mecánico para check-out en 0.2 segundos | €10 |
-| **Tira LED `WS2812B` IP65 (5m)** | 1 rollo | Luz Pick-to-Light en el color del mecánico + alerta roja | €22 |
-| **Filamento PETG (1 kg)** | 3 bobinas | Impresión de placas modulares, cunas y cajas Gridfinity | €57 |
-| **Total Electrónica + Filamento 3D** | | | **~€153** |
+| Paso | Herramienta / Recurso | Qué haces |
+| :--- | :--- | :--- |
+| **1. Base del cajón** | *Gridfinity Baseplate Generator* | Mides tu cajón (ej. 560×400 mm), divides entre 42 mm (13×9 celdas) e imprimes las placas en PETG negro. |
+| **2. Silueta exacta de cada herramienta** | **Tooltrace.ai** o foto cenital en Fusion 360 | Fotografía tu carraca/taladro sobre un A4, genera el negativo con 1 mm de holgura + rebajes de dedo. |
+| **3. Hueco del Sensor Hall** | Taladro 5 mm o cavidad en el CAD | Aloja el `A3144` en la base del módulo (donde el imán 6×2 mm de la herramienta descansa encima). |
+| **4. Etiquetas legibles sin impresora multicolor** | Pausa en capa (`M600` en Cura/Prusa/Bambu) | Cambia de filamento negro a blanco/naranja en las últimas 2 capas del texto en relieve. |
+| **5. Conexión a Taller Pablito** | `ESP32-S3` + `PN532` + `WS2812B` | Conecta al endpoint `/api/iot` ya integrado en tu web para Pick-to-Light y check-out automático. |
