@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blueprints 2D de los 6 Armarios — Taller Pablito</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: #050811;
+      color: #f8fafc;
+    }
+    @media print { .no-print { display: none !important; } body { background: #071326; } }
+  </style>
+</head>
+<body class="antialiased p-4 sm:p-8">
+  <div class="max-w-6xl mx-auto space-y-6">
+    <header class="rounded-3xl border border-white/15 bg-white/5 p-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-400/15 text-sky-300">
+          📐 Planos Técnicos 2D • Alzado Frontal Acotado en mm • Impresión 3D Modular (200×200 mm)
+        </span>
+        <h1 class="mt-2 text-2xl sm:text-3xl font-bold text-white">Blueprints 2D de los 6 Armarios (ARM-01 a ARM-06)</h1>
+      </div>
+      <button onclick="window.print()" class="no-print rounded-full bg-sky-500 px-4 py-2 text-xs font-semibold text-white hover:bg-sky-400">
+        🖨️ Imprimir / PDF
+      </button>
+    </header>
+
+    <div class="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 flex flex-wrap gap-5 text-xs font-semibold text-slate-200">
+      <span>🟢 H = Sensor Hall A3144 (oculto en 3D)</span>
+      <span>🟡 SW = Micro-Switch KW12 (peso)</span>
+      <span>🔵 LED = WS2812B Pick-to-Light</span>
+      <span>🟣 NFC = Lector PN532 / Tag Anti-Metal</span>
+    </div>
+
+    <!-- ARM-01 -->
+    <article class="rounded-3xl border border-white/15 bg-white/5 p-6 space-y-3">
+      <h2 class="text-lg font-bold text-white">ARM-01 — Panel de Llaves y Apriete (1200 × 800 mm • 24 losetas 200×200 mm • Traqueado 📡)</h2>
+      <svg viewBox="0 0 760 440" class="w-full h-auto rounded-2xl bg-[#071326] border border-sky-500/30">
+        <line x1="70" y1="30" x2="670" y2="30" stroke="#38bdf8" stroke-width="1.5" />
+        <text x="370" y="23" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="bold">1200 mm (6 × 200 mm)</text>
+        <line x1="35" y1="50" x2="35" y2="410" stroke="#38bdf8" stroke-width="1.5" />
+        <text x="24" y="230" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="bold" transform="rotate(-90 24 230)">800 mm</text>
+        <rect x="70" y="50" width="600" height="360" rx="8" fill="#0b1d3a" stroke="#38bdf8" stroke-width="2" />
+        <g stroke="#38bdf8" stroke-opacity="0.22" stroke-dasharray="4 4">
+          <line x1="170" y1="50" x2="170" y2="410" /><line x1="270" y1="50" x2="270" y2="410" />
+          <line x1="370" y1="50" x2="370" y2="410" /><line x1="470" y1="50" x2="470" y2="410" />
+          <line x1="570" y1="50" x2="570" y2="410" />
+          <line x1="70" y1="140" x2="670" y2="140" /><line x1="70" y1="230" x2="670" y2="230" />
+          <line x1="70" y1="320" x2="670" y2="320" />
+        </g>
+        <rect x="82" y="60" width="165" height="44" rx="6" fill="#6366f1" fill-opacity="0.3" stroke="#a855f7" stroke-width="2" />
+        <text x="164" y="86" text-anchor="middle" fill="#e9d5ff" font-size="12" font-weight="bold">NFC PN532 + ESP32 #1</text>
+        <rect x="260" y="64" width="398" height="10" rx="4" fill="#22d3ee" />
+        <text x="460" y="92" text-anchor="middle" fill="#67e8f9" font-size="12" font-weight="bold">Tira LED WS2812B 45°</text>
+        <rect x="85" y="152" width="350" height="58" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+        <text x="260" y="185" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">TL-TRQ-01 • Llave Dinamométrica 20–200 Nm [H]</text>
+        <rect x="455" y="152" width="200" height="58" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+        <text x="555" y="185" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">TL-SCR-11 • Destornilladores [H]</text>
+        <rect x="85" y="242" width="265" height="150" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+        <text x="217" y="315" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">TL-SCK-02 • Carraca 1/2" + Vasos 8–32mm [H]</text>
+        <rect x="368" y="242" width="145" height="150" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+        <text x="440" y="315" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">TL-WRN-10 Fijas [H]</text>
+        <rect x="528" y="242" width="127" height="150" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+        <text x="591" y="315" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">TL-ALN-09 [H]</text>
+      </svg>
+    </article>
+
+    <!-- ARM-02 -->
+    <article class="rounded-3xl border border-white/15 bg-white/5 p-6 space-y-3">
+      <h2 class="text-lg font-bold text-white">ARM-02 — Estación Potencia y Diagnosis (1000 × 900 mm • Holsters PETG 40% • Traqueado 📡)</h2>
+      <svg viewBox="0 0 760 360" class="w-full h-auto rounded-2xl bg-[#071326] border border-indigo-400/30">
+        <rect x="70" y="30" width="600" height="305" rx="8" fill="#0b1d3a" stroke="#818cf8" stroke-width="2" />
+        <rect x="88" y="48" width="215" height="115" rx="8" fill="#1e293b" stroke="#818cf8" stroke-width="2" />
+        <text x="195" y="108" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">TL-OBD-08 • Autel OBD2 [H]</text>
+        <rect x="320" y="48" width="160" height="115" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+        <text x="400" y="108" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">TL-MLT-13 • Multím. [H]</text>
+        <rect x="498" y="48" width="154" height="115" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+        <text x="575" y="108" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">TL-LGT-14 • Linternas [H]</text>
+        <rect x="88" y="182" width="215" height="135" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+        <text x="195" y="252" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">TL-IMP-03 • Pistola Impacto [SW]</text>
+        <rect x="320" y="182" width="200" height="135" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />
+        <text x="420" y="252" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">TL-DRL-12 • Taladro 18V [SW]</text>
+        <rect x="536" y="182" width="116" height="135" rx="8" fill="#6366f1" fill-opacity="0.3" stroke="#a855f7" stroke-width="2" />
+        <text x="594" y="252" text-anchor="middle" fill="#e9d5ff" font-size="12" font-weight="bold">PN532 + ESP32 #2</text>
+      </svg>
+    </article>
+
+    <!-- ARM-03 -->
+    <article class="rounded-3xl border border-white/15 bg-white/5 p-6 space-y-3">
+      <h2 class="text-lg font-bold text-white">ARM-03 — Armario de Herramientas Especiales (1800 × 1000 mm • 3 Cajones Gridfinity • Traqueado 📡)</h2>
+      <svg viewBox="0 0 760 320" class="w-full h-auto rounded-2xl bg-[#071326] border border-sky-500/30">
+        <rect x="70" y="25" width="620" height="275" rx="8" fill="#0b1d3a" stroke="#38bdf8" stroke-width="2" />
+        <rect x="86" y="40" width="588" height="75" rx="8" fill="#1e293b" stroke="#38bdf8" />
+        <text x="110" y="82" fill="#ffffff" font-size="12" font-weight="bold">CAJÓN 1 (Frenos): TL-BRK-05 Reposicionador [H]  |  TL-BLD-16 Purgador Vacío [H]</text>
+        <rect x="86" y="126" width="588" height="75" rx="8" fill="#1e293b" stroke="#f59e0b" />
+        <text x="110" y="168" fill="#fbbf24" font-size="12" font-weight="bold">CAJÓN 2 (Suspensión): TL-SPR-06 Compresor Muelles [SW]  |  TL-BLJ-15 Extractor Rótulas [H]</text>
+        <rect x="86" y="212" width="588" height="75" rx="8" fill="#1e293b" stroke="#38bdf8" />
+        <text x="110" y="254" fill="#ffffff" font-size="12" font-weight="bold">CAJÓN 3 (Motor/Precisión): TL-OFL-04 Llave Filtro [H]  |  TL-CAL-17 Pie de Rey [H]</text>
+      </svg>
+    </article>
+
+    <!-- ARM-04, ARM-05, ARM-06 -->
+    <div class="grid md:grid-cols-3 gap-5 text-xs">
+      <div class="rounded-3xl border border-amber-400/30 bg-white/5 p-5 space-y-2">
+        <h3 class="text-base font-bold text-amber-300">ARM-04 • Tornillería 3D (1000×1800)</h3>
+        <p class="text-slate-300">Fila A: M6/M8 • Fila B: M10/M12 Pinzas • Fila C: Cobre M14 + Grapas • Fila D: Fusibles y Bombillas (Cajitas Gridfinity 3D).</p>
+      </div>
+      <div class="rounded-3xl border border-emerald-400/30 bg-white/5 p-5 space-y-2">
+        <h3 class="text-base font-bold text-emerald-300">ARM-05 • Recambios (1200×1800)</h3>
+        <p class="text-slate-300">Nivel 3: Filtros Aire/Bujías/Correas • Nivel 2: Pastillas + Filtros Aceite • Nivel 1: Discos 312mm + Kits Suspensión.</p>
+      </div>
+      <div class="rounded-3xl border border-teal-400/30 bg-white/5 p-5 space-y-2">
+        <h3 class="text-base font-bold text-teal-300">ARM-06 • Fluidos (1000×1200)</h3>
+        <p class="text-slate-300">Superior: Dispensador 3D Guantes/Papel • Medio: Bandeja 3D 8 Sprays • Inferior: Cubeta Antiderrame 5W-30 / DOT4 / G12.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
